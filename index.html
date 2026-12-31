@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboards · harshitgsharma-sketch</title>
+<meta name="description" content="One page with every dashboard: markets, market cycles, claims tested against data, cars and Ayurveda.">
+<meta property="og:title" content="Dashboards">
+<meta property="og:description" content="One page with every dashboard: markets, market cycles, claims tested against data, cars and Ayurveda.">
+<meta property="og:url" content="https://harshitgsharma-sketch.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f5f4a'/><rect x='7' y='17' width='4' height='8' rx='1' fill='white'/><rect x='14' y='11' width='4' height='14' rx='1' fill='white'/><rect x='21' y='7' width='4' height='18' rx='1' fill='white'/></svg>">
+<style>
+  :root {
+    --bg: #f7f6f2; --card: #ffffff; --ink: #1c1d1f; --muted: #62656b; --line: #e3e1da;
+    --accent: #1f5f4a; --accent-soft: #e6f0ec; --warn: #8a5a00; --warn-soft: #fbf1dc;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141517; --card: #1c1e21; --ink: #eceae4; --muted: #9b9ea4; --line: #2c2f33;
+      --accent: #7cc4a8; --accent-soft: #1d2d27; --warn: #e2b866; --warn-soft: #2e2617;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 56px 24px 72px; }
+  header { margin-bottom: 40px; }
+  .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; margin: 8px 0 12px; letter-spacing: -.02em; }
+  .lede { color: var(--muted); max-width: 640px; margin: 0; }
+  .search { margin-top: 24px; width: 100%; max-width: 420px; padding: 11px 14px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; }
+  .search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  section { margin-top: 44px; }
+  h2 { font-size: 20px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .section-note { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  a.card {
+    display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 16px; min-height: 150px;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    color: inherit; text-decoration: none; transition: border-color .15s, transform .15s, box-shadow .15s;
+  }
+  a.card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.06); }
+  a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .card h3 { margin: 0; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+  .card h3 .arrow { margin-left: auto; color: var(--muted); font-weight: 400; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+  .tag { padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+  .tag.private { background: var(--warn-soft); color: var(--warn); }
+  .tag.updated { background: transparent; color: var(--muted); padding-left: 0; }
+  .card.featured { grid-column: 1 / -1; min-height: 0; }
+  .card.featured h3 { font-size: 20px; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  footer a { color: inherit; }
+  .hidden { display: none !important; }
+  .empty { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Home</div>
+    <h1>All dashboards</h1>
+    <p class="lede">Every live dashboard in one place. Public pages are built straight from their GitHub repos. Private pages are on claude.ai and open only when I'm signed in.</p>
+    <input class="search" id="q" type="search" placeholder="Filter dashboards…" aria-label="Filter dashboards">
+  </header>
+
+  <section>
+    <h2>Markets</h2>
+    <p class="section-note">What's cheap or rich right now, for an INR investor with up to a five-year horizon. Not investment advice.</p>
+    <div class="grid">
+      <a class="card featured" href="https://harshitgsharma-sketch.github.io/Asset-Classes/" data-repo="Asset-Classes">
+        <h3>Entry/Exit Board <span class="arrow">↗</span></h3>
+        <p>Entry and exit scores (1 cheap to 100 rich) for Indian and global equities, commodities, crypto, bonds and real estate. Refreshes automatically.</p>
+        <div class="meta"><span class="tag">Asset-Classes</span><span class="tag updated" data-updated></span></div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Market cycles</h2>
+    <p class="section-note">Do markets have seasons? Calendar, horizon and long-run patterns in the Nifty 50 and five NSE stocks.</p>
+    <div class="grid">
+      <a class="card" href="https://harshitgsharma-sketch.github.io/Time-Cycles/" data-repo="Time-Cycles">
+        <h3>Time Cycles <span class="arrow">↗</span></h3>
+        <p>The front door to the series: what calendar patterns hold up and which don't.</p>
+        <div class="meta"><span class="tag">Time-Cycles</span><span class="tag updated" data-updated></span></div>
+      </a>
+      <a class="card" href="https://harshitgsharma-sketch.github.io/Time-Cycles/nifty-long-run/" data-repo="Time-Cycles">
+        <h3>Nifty Long Run <span class="arrow">↗</span></h3>
+        <p>Thirty ideas tested on whether anything known today says something about the Nifty 50 over the next 3 to 5 years.</p>
+        <div class="meta"><span class="tag">Time-Cycles</span><span class="tag updated" data-updated></span></div>
+      </a>
+      <a class="card" href="https://harshitgsharma-sketch.github.io/Time-Cycles/nifty-horizons/" data-repo="Time-Cycles">
+        <h3>Nifty Horizons <span class="arrow">↗</span></h3>
+        <p>How Nifty 50 weeks, months, quarters and years relate to each other, and what holding longer does to the odds.</p>
+        <div class="meta"><span class="tag">Time-Cycles</span><span class="tag updated" data-updated></span></div>
+      </a>
+      <a class="card" href="https://harshitgsharma-sketch.github.io/Time-Cycles/seasons-turns/" data-repo="Time-Cycles">
+        <h3>Seasons and Turns <span class="arrow">↗</span></h3>
+        <p>Best and worst months, weeks, quarters and years, and when turning points come.</p>
+        <div class="meta"><span class="tag">Time-Cycles</span><span class="tag updated" data-updated></span></div>
+      </a>
+      <a class="card" href="https://harshitgsharma-sketch.github.io/Time-Cycles/period-patterns/" data-repo="Time-Cycles">
+        <h3>Period Patterns <span class="arrow">↗</span></h3>
+        <p>Week-to-week, month-to-month, quarter-to-quarter and year-to-year patterns in the Nifty 50 and five NSE stocks.</p>
+        <div class="meta"><span class="tag">Time-Cycles</span><span class="tag updated" data-updated></span></div>
+      </a>
+      <a class="card" href="https://harshitgsharma-sketch.github.io/Time-Cycles/nifty-calendar/" data-repo="Time-Cycles">
+        <h3>Nifty Calendar Cycles <span class="arrow">↗</span></h3>
+        <p>Weekly, monthly, quarterly and yearly patterns in the Nifty 50, tested on 36 years of NSE daily data.</p>
+        <div class="meta"><span class="tag">Time-Cycles</span><span class="tag updated" data-updated></span></div>
+      </a>
+      <a class="card" href="https://harshitgsharma-sketch.github.io/Time-Cycles/stock-calendar/" data-repo="Time-Cycles">
+        <h3>Stock Calendar Cycles <span class="arrow">↗</span></h3>
+        <p>Calendar patterns in five NSE stocks, tested against chance and against the Nifty.</p>
+        <div class="meta"><span class="tag">Time-Cycles</span><span class="tag updated" data-updated></span></div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Claims, cars and health</h2>
+    <p class="section-note">Everyday questions checked against free public data.</p>
+    <div class="grid">
+      <a class="card" href="https://harshitgsharma-sketch.github.io/CURIOSITY-LAB/" data-repo="CURIOSITY-LAB">
+        <h3>Curiosity Lab <span class="arrow">↗</span></h3>
+        <p>Popular claims about cricket, the monsoon, smog, earthquakes, elections and Udaipur's weather, tested honestly against chance.</p>
+        <div class="meta"><span class="tag">CURIOSITY-LAB</span><span class="tag updated" data-updated></span></div>
+      </a>
+      <a class="card" href="https://harshitgsharma-sketch.github.io/Automobiles/" data-repo="Automobiles">
+        <h3>India Car Ladder <span class="arrow">↗</span></h3>
+        <p>Every car segment in India from ₹3.5 lakh hatchbacks to ₹10 crore Rolls-Royces, with prices and what YouTube reviewers say.</p>
+        <div class="meta"><span class="tag">Automobiles</span><span class="tag updated" data-updated></span></div>
+      </a>
+      <a class="card" href="https://harshitgsharma-sketch.github.io/Ayurveda/site/" data-repo="Ayurveda">
+        <h3>Ayurveda Daily <span class="arrow">↗</span></h3>
+        <p>Find your type, follow the day and the seasons, check herbs against medicines, and see what the evidence says.</p>
+        <div class="meta"><span class="tag">Ayurveda</span><span class="tag updated" data-updated></span></div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Private on claude.ai</h2>
+    <p class="section-note">These open only for me, signed in to claude.ai.</p>
+    <div class="grid">
+      <a class="card" href="https://claude.ai/artifact/RiMg3KMBtabSGo72NJWPTL">
+        <h3>India Politics 2016–2031 <span class="arrow">↗</span></h3>
+        <p>Seven tabs: today, the decade, the shifting map, the ballot box, 2027–2031 scenarios and media.</p>
+        <div class="meta"><span class="tag private">Private</span><span class="tag">Politics</span></div>
+      </a>
+      <a class="card" href="https://claude.ai/artifact/BTwAnp6GGGyaBLj9exasEu">
+        <h3>Nifty 50: value, price and quality <span class="arrow">↗</span></h3>
+        <p>The fifty index stocks by valuation, price and business quality.</p>
+        <div class="meta"><span class="tag private">Private</span><span class="tag">Asset-Classes</span></div>
+      </a>
+      <a class="card" href="https://claude.ai/artifact/X8m8jbLnEHLoEe3GFCvhQd">
+        <h3>Gold Valuation Model <span class="arrow">↗</span></h3>
+        <p>Oscillator, scorecard, fair value, entry/exit rules and five-year scenarios for gold.</p>
+        <div class="meta"><span class="tag private">Private</span><span class="tag">Asset-Classes</span></div>
+      </a>
+      <a class="card" href="https://claude.ai/artifact/5hpVqqS97jfPfbQ1uKA68u">
+        <h3>Market Cap Rotation Model <span class="arrow">↗</span></h3>
+        <p>When large, mid and small caps take turns leading.</p>
+        <div class="meta"><span class="tag private">Private</span><span class="tag">Asset-Classes</span></div>
+      </a>
+      <a class="card" href="https://claude.ai/artifact/U8FTgFypTkDfK3khBHPaXy">
+        <h3>Is Nifty repeating 1997? <span class="arrow">↗</span></h3>
+        <p>A data check of today's market against the late-1990s pattern.</p>
+        <div class="meta"><span class="tag private">Private</span><span class="tag">Asset-Classes</span></div>
+      </a>
+    </div>
+  </section>
+
+  <p class="empty hidden" id="empty">No dashboards match that filter.</p>
+
+  <footer>
+    "Updated" dates come live from each repo's latest push on GitHub. Source: <a href="https://github.com/harshitgsharma-sketch/harshitgsharma-sketch.github.io">harshitgsharma-sketch.github.io</a>.
+  </footer>
+</div>
+
+<script>
+  // Live "updated" dates from GitHub (unauthenticated API; fails quietly if rate-limited).
+  const repos = [...new Set([...document.querySelectorAll('[data-repo]')].map(a => a.dataset.repo))];
+  const fmt = d => {
+    const days = Math.floor((Date.now() - d) / 864e5);
+    if (days <= 0) return 'Updated today';
+    if (days === 1) return 'Updated yesterday';
+    if (days < 30) return `Updated ${days} days ago`;
+    return 'Updated ' + d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  };
+  repos.forEach(r => fetch(`https://api.github.com/repos/harshitgsharma-sketch/${r}`)
+    .then(res => res.ok ? res.json() : null)
+    .then(j => {
+      if (!j || !j.pushed_at) return;
+      document.querySelectorAll(`[data-repo="${r}"] [data-updated]`).forEach(el => el.textContent = fmt(new Date(j.pushed_at)));
+    }).catch(() => {}));
+
+  // Filter
+  const q = document.getElementById('q');
+  q.addEventListener('input', () => {
+    const term = q.value.trim().toLowerCase();
+    let any = false;
+    document.querySelectorAll('section').forEach(sec => {
+      let shown = 0;
+      sec.querySelectorAll('a.card').forEach(c => {
+        const hit = !term || c.textContent.toLowerCase().includes(term);
+        c.classList.toggle('hidden', !hit);
+        if (hit) shown++;
+      });
+      sec.classList.toggle('hidden', shown === 0);
+      if (shown) any = true;
+    });
+    document.getElementById('empty').classList.toggle('hidden', any);
+  });
+</script>
+</body>
+</html>
